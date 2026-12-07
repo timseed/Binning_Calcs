@@ -70,7 +70,51 @@ Something like this
 
 The important item to understand is that the movement should be **random**. 
 
+
+This is **dithering** - to act nervously or indecisively. It is not **binning**, just another part of the astro advanced english test.
+
 # How much to move ? 
 
-Ah... see code included 
+
+We really need to move the main (imaging) camera a specific amount, however as you could be using a separate guide camera, with a separate guide telescope there are 2 different *image scales* to consider. 
+
+Your massive C11 - with super small pixel Camera, is controlled by a small (cheap?) guide scope and guide camera. Put simply .... 1 pixel on the guide camera can be 4-5 pixels on the main imaging camera. 
+
+We need to calculate what this ratio is, and .... depending on the size of the stars, adjust the amount of movement (dither).
+
+This math is not difficult.
+
+## So all software packages do this ?
+
+I believe all of the current packages will offer dithering. 
+
+## Is setting it up the same on all software packages ?
+
+No, each developer has thought of the best way to do this. Some using more thought than others. 
+
+# How to run the code 
+
+You need python .... nothing else but you need 3 extract python modules 
+
+    pip install -r requirements.txt 
+
+It is run like this 
+
+    python calc.py 
+
+If you know the fwhm value (Pixinsight I believe tells you this value. Or you estimate it using another piece of software then)
+
+    python calc.py -fwhm 4.2
+
+This will run with the fwhm value of 4.
+
+
+## Estimate the FHWM  
+
+The code is called  **get_fwhm.py**, and it is run using 
+
+    python get_fwhm.py -fits <Fits File to estimate on> 
+
+This will give you an estimate of the FWHM of stars in your image. 
+
 
